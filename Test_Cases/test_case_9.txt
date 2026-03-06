@@ -1,0 +1,6 @@
+Test Case 9:
+Origin: 4321
+Destination: 2200
+Timestamp: 2006-10-29 10:00:00
+Expected: Print metrics + routes
+Purpose: Combined analysis

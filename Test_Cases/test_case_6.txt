@@ -1,0 +1,6 @@
+Test Case 6:
+Origin: 4270
+Destination: 4812
+Timestamp: 2006-10-26 01:30:00
+Expected: Curved route, accurate time
+Purpose: Edge weights correctness

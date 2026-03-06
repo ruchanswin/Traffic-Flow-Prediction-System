@@ -1,0 +1,6 @@
+Test Case 7:
+Origin: 2820
+Destination: 3120
+Timestamp: 2006-10-27 14:00:00
+Expected: PNG+TXT saved properly
+Purpose: File export verification

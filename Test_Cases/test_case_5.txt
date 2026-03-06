@@ -1,0 +1,6 @@
+Test Case 5:
+Origin: 2000
+Destination: 3682
+Timestamp: 2006-10-25 07:30:00
+Expected: Proper flow-to-speed use
+Purpose: Fallback logic not triggered

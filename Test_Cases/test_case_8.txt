@@ -1,0 +1,6 @@
+Test Case 8:
+Origin: 3122
+Destination: 3804
+Timestamp: 2006-10-28 08:00:00
+Expected: Directional arrows correct
+Purpose: Visual verification

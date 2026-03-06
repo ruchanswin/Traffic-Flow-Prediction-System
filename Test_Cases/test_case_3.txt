@@ -1,0 +1,6 @@
+Test Case 3:
+Origin: 3001
+Destination: 4262
+Timestamp: 2006-10-23 12:00:00
+Expected: Reverse-direction test
+Purpose: Undirected edge logic check
