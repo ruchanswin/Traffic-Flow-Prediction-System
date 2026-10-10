@@ -22,7 +22,7 @@ traffic_flows = []
 for row in range(len(raw_data)):
     scat_no = raw_data.iloc[row, 0]
     location = raw_data.iloc[row, 1]
-    date = pd.to_datetime(raw_data.iloc[row, 9], format='%d/%m/%Y').date()  # Date only with specified format
+    date = pd.to_datetime(str(raw_data.iloc[row, 9]), format='%d/%m/%Y').date()  # Date only with specified format
 
     # Loop through all time intervals and collect data
     for time in time_list:

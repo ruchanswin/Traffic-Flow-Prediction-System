@@ -6,7 +6,7 @@ import pandas as pd
 import joblib
 import numpy as np
 from search import Search
-from tensorflow.keras.models import load_model
+from keras.models import load_model
 import subprocess
 
 # Entry point for both ML and A2A search execution
@@ -69,15 +69,18 @@ def run_search_mode(graph_path, algorithm):
     search = Search()
     search.nodes = nodes
     search.edges = edges
-    search.origin = origin
+    if origin is None:
+        raise ValueError("Graph file is missing an origin.")
+    search.origin = origin  # type: ignore[assignment]
     search.destinations = destinations
 
     start = time.perf_counter()
     tracemalloc.start()
     search.algoritm_selection(algorithm)
-    if search.final_path:
-        print(f"{search.final_path[-1]} {len(search.final_path)}")
-        print(" ".join(str(n) for n in search.final_path))
+    final_path = getattr(search, "final_path", None)
+    if final_path:
+        print(f"{final_path[-1]} {len(final_path)}")
+        print(" ".join(str(n) for n in final_path))
     else:
         print("No path found.")
 
@@ -92,7 +95,7 @@ def run_prediction_mode(model_type):
     df = pd.read_csv("data/Data_2006/final_data/train.csv")
     df["Flow"] = pd.to_numeric(df["Flow"], errors="coerce")
     df.dropna(inplace=True)
-    values = df["Flow"].values.reshape(-1, 1)
+    values = df["Flow"].to_numpy().reshape(-1, 1)
 
     scaler_path = f"model/{model_type}/scaler.npy"
     model_path = f"model/{model_type}/model.keras" if model_type != "xgboost" else f"model/{model_type}/model.pkl"

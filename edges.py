@@ -146,7 +146,7 @@ try:
         pos = nx.get_node_attributes(G_path, 'pos')
         offset_pos = {n: (x, y + 0.001) for n, (x, y) in pos.items()}
         plt.figure(figsize=(10, 8))
-        nx.draw(G_path, pos, node_color='red', edge_color='green', node_size=150, arrows=True)
+        nx.draw_networkx(G_path, pos, node_color='red', edge_color='green', node_size=150)
         nx.draw_networkx_labels(G_path, offset_pos, labels={n: str(n) for n in G_path.nodes()}, font_size=10, font_color='black')
         plt.title(f"Top-{i+1} Shortest Path ({chosen_timestamp})\nTotal Time: {int(total_time)} sec")
         plt.axis('off')

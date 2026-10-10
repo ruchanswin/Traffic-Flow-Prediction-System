@@ -2,11 +2,12 @@ import os
 import argparse
 import numpy as np
 import pandas as pd
+import joblib
 from sklearn.preprocessing import MinMaxScaler
 from xgboost import XGBRegressor
-from tensorflow.keras.models import Sequential
-from tensorflow.keras.layers import LSTM, GRU, Dense, Input
-from tensorflow.keras.callbacks import EarlyStopping
+from keras.models import Sequential
+from keras.layers import LSTM, GRU, Dense, Input
+from keras.callbacks import EarlyStopping
 
 # Prepare supervised data (X, y) from sequence
 def create_sequences(data, n_steps=5):
@@ -34,7 +35,7 @@ def train_model(model_type):
     df["Flow"] = pd.to_numeric(df["Flow"], errors="coerce")
     df.dropna(inplace=True)
 
-    values = df["Flow"].values.reshape(-1, 1)
+    values = df["Flow"].to_numpy(dtype=np.float64).reshape(-1, 1)
     scaler = MinMaxScaler()
     scaled = scaler.fit_transform(values)
 
@@ -47,12 +48,12 @@ def train_model(model_type):
             validation_split=0.1,
             epochs=30,
             batch_size=32,
-            verbose=1,
+            verbose="auto",
             callbacks=[EarlyStopping(monitor='val_loss', patience=3)]
         )
         os.makedirs(f"model/{model_type}", exist_ok=True)
         model.save(f"model/{model_type}/model.keras")
-        np.save(f"model/{model_type}/scaler.npy", scaler)
+        joblib.dump(scaler, f"model/{model_type}/scaler.pkl")
         pd.DataFrame(history.history).to_csv(f"model/{model_type}/loss.csv", index=False)
         print(f"{model_type.upper()} model saved to model/{model_type}/")
     elif model_type == "xgboost":
@@ -61,9 +62,8 @@ def train_model(model_type):
         model = XGBRegressor(n_estimators=100, max_depth=5)
         model.fit(X, y)
         os.makedirs("model/xgboost", exist_ok=True)
-        import joblib
         joblib.dump(model, "model/xgboost/model.pkl")
-        np.save("model/xgboost/scaler.npy", scaler)
+        joblib.dump(scaler, "model/xgboost/scaler.pkl")
         print("XGBoost model saved to model/xgboost/")
     else:
         raise ValueError("Unsupported model type")

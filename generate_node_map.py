@@ -49,7 +49,7 @@ for u, v in EDGE_LIST:
 # Draw the graph with reduced whitespace
 plt.figure(figsize=(15, 13))
 pos = nx.get_node_attributes(G, 'pos')
-nx.draw(G, pos, node_color='black', edge_color='gray', node_size=100, arrows=True)
+nx.draw_networkx(G, pos, node_color='black', edge_color='gray', node_size=100, arrows=True)
 
 # Labels with adjusted positions
 texts = []
